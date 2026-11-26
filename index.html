@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Тест: Обозначения величин в графике и звуке</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: #f0f4f8;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      font-size: 16px;
+    }
+    .main-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 840px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      padding: 32px;
+      position: relative;
+    }
+
+    .header-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .step-badge {
+      font-size: 14px;
+      font-weight: 700;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 5px 12px;
+      border-radius: 6px;
+    }
+    .score-badge-header {
+      font-size: 14px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .page-view {
+      display: none;
+    }
+    .page-view.active {
+      display: block;
+    }
+
+    /* ВСТУПИТЕЛЬНЫЙ ЭКРАН */
+    .intro-screen {
+      padding: 8px 0;
+    }
+    .intro-title {
+      font-size: 25px;
+      font-weight: 800;
+      color: #0f172a;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .rules-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 26px;
+    }
+    .rules-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+    .rules-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15.5px;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    .intro-actions {
+      text-align: center;
+    }
+    .btn-start {
+      background: #1e293b;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 34px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-start:hover {
+      background: #0f172a;
+    }
+
+    .task-statement {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      font-size: 16px;
+      font-weight: 500;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+
+    /* ЗАДАНИЯ С ВЫБОРОМ БУКВЫ (КНОПКИ-КАРТОЧКИ) */
+    .letter-choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .letter-btn {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px 10px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+    .letter-btn:hover:not(:disabled) {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .letter-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #15803d !important;
+    }
+    .letter-btn.wrong {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+
+    /* ЗАДАНИЕ НА ВВОД КОЛИЧЕСТВА КАНАЛОВ (МОНО, СТЕРЕО, КВАДРО) */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 600px) {
+      .channels-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .channel-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.2s;
+    }
+    .channel-card.ok-card {
+      background: #f0fdf4;
+      border-color: #22c55e;
+    }
+    .channel-card.err-card {
+      background: #fef2f2;
+      border-color: #ef4444;
+    }
+    .channel-label {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .channel-input {
+      width: 72px;
+      padding: 7px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+    }
+    .channel-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px #eff6ff;
+    }
+    .channel-input.ok-inp {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #15803d;
+    }
+    .channel-input.err-inp {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+
+    /* ТЕКСТОВЫЕ ВАРИАНТЫ */
+    .text-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .text-opt-btn {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 13px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .text-opt-btn:hover:not(:disabled) {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .text-opt-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #15803d !important;
+    }
+    .text-opt-btn.wrong {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+
+    /* ЗАДАНИЯ НА СООТВЕТСТВИЕ */
+    .chips-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 52px;
+      background: #f1f5f9;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      border: 1px solid #cbd5e1;
+      align-items: center;
+    }
+    .data-chip {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-drag: element;
+    }
+    .data-chip:hover {
+      border-color: #2563eb;
+    }
+    .data-chip:active {
+      cursor: grabbing;
+    }
+    .data-chip.dragging {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .data-chip.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .floating-drag-chip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      background: #ffffff;
+      border: 2px solid #2563eb;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+
+    .match-table-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      background: #ffffff;
+      margin-bottom: 18px;
+    }
+    .match-row-item {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .match-row-item:last-child {
+      margin-bottom: 0;
+    }
+    .match-letter-badge {
+      height: 44px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .board-slot {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 12px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .board-slot.drag-hover {
+      border-color: #2563eb;
+      border-style: solid;
+      background: #eff6ff;
+    }
+    .board-slot > * {
+      pointer-events: none;
+    }
+    .board-slot .btn-remove-slot {
+      pointer-events: auto;
+    }
+    .board-slot.filled {
+      border-style: solid;
+      background: #ffffff;
+      border-color: #cbd5e1;
+    }
+    .board-slot.error-border {
+      border-color: #ef4444 !important;
+      background: #fef2f2 !important;
+    }
+    .board-slot.success-border {
+      border-color: #22c55e !important;
+      background: #f0fdf4 !important;
+    }
+    .slot-val-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0f172a;
+      flex: 1;
+    }
+    .btn-remove-slot {
+      color: #ef4444;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 4px;
+      user-select: none;
+    }
+    .btn-remove-slot:hover {
+      background: #fee2e2;
+    }
+
+    /* РАЗБОР УСЛОВИЯ (ВЫБОР БУКВЫ ДЛЯ КАЖДОГО ДАННОГО ИЗ УСЛОВИЯ) */
+    .condition-quote {
+      background: #ffffff;
+      border-left: 4px solid #2563eb;
+      padding: 12px 16px;
+      margin-top: 10px;
+      font-size: 15.5px;
+      color: #1e293b;
+      border-radius: 0 6px 6px 0;
+    }
+    .parse-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .parse-row {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .parse-row.ok-row {
+      background: #f0fdf4;
+      border-color: #22c55e;
+    }
+    .parse-row.err-row {
+      background: #fef2f2;
+      border-color: #ef4444;
+    }
+    .parse-phrase {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .parse-select {
+      padding: 7px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+      min-width: 150px;
+      cursor: pointer;
+      outline: none;
+    }
+    .parse-select:focus {
+      border-color: #2563eb;
+    }
+    .parse-select.ok-sel {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #15803d;
+    }
+    .parse-select.err-sel {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+
+    .feedback-note {
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 15.5px;
+      font-weight: 700;
+      display: none;
+      margin-top: 14px;
+    }
+    .feedback-note.correct {
+      background: #f0fdf4;
+      border-left: 5px solid #22c55e;
+      color: #166534;
+    }
+    .feedback-note.wrong {
+      background: #fef2f2;
+      border-left: 5px solid #ef4444;
+      color: #991b1b;
+    }
+
+    @keyframes pulseCheckGlow {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.65);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 10px rgba(37, 99, 235, 0);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+      }
+    }
+    .btn-pulse {
+      animation: pulseCheckGlow 1.5s infinite ease-in-out !important;
+      background: #1d4ed8 !important;
+    }
+
+    .btn-nav {
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-prev {
+      background: #ffffff;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-prev:hover:not(:disabled) {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .btn-next-action {
+      border: none;
+    }
+    .btn-next-action.btn-forward {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .btn-next-action.btn-forward:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+    .btn-next-action.btn-skip {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-next-action.btn-skip:hover {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .result-screen {
+      text-align: center;
+      padding: 10px 0;
+    }
+    .result-screen h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+    .result-score {
+      font-size: 48px;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 14px 0;
+    }
+    .results-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0 32px 0;
+    }
+    .badge-item {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .badge-item:hover {
+      transform: scale(1.08);
+    }
+    .badge-item.correct {
+      background: #dcfce7;
+      color: #15803d;
+      border: 2px solid #22c55e;
+    }
+    .badge-item.partial {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 2px solid #eab308;
+    }
+    .badge-item.wrong {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 2px solid #ef4444;
+    }
+    .badge-item.unanswered {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 2px solid #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-drag-chip" id="floating-drag-chip"></div>
+
+  <div class="main-card">
+    <div class="header-status" id="header-status" style="display: none;">
+      <span class="step-badge" id="step-badge-text">Задание 1 из 9</span>
+      <span class="score-badge-header" id="score-badge-text">Баллы: 0 / 9</span>
+    </div>
+
+    <!-- ВСТУПИТЕЛЬНАЯ ЧАСТЬ -->
+    <div class="page-view active" id="page-intro">
+      <div class="intro-screen">
+        <h1 class="intro-title">Тест: Обозначения величин в графике и звуке</h1>
+
+        <div class="rules-box">
+          <div class="rules-title">Правила прохождения:</div>
+          <ol class="rules-list">
+            <li><strong>Баллы:</strong> 1 балл начисляется за верный ответ с первой попытки; 0,5 балла - за верный ответ со второй попытки; с третьей попытки и далее баллы не начисляются.</li>
+            <li><strong>Проверка:</strong> в итогах зелёным отмечаются задания, решённые с первой попытки, жёлтым - со второй попытки, красным - с третьей попытки и далее или нерешённые.</li>
+            <li><strong>Повторное прохождение:</strong> в тесте 9 заданий без вычислений (только обозначения, единицы измерения и формулы). Тест можно перепроходить - задания могут варьироваться.</li>
+          </ol>
+        </div>
+
+        <div class="intro-actions">
+          <button class="btn-start" onclick="startTest()">Начать тест</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- КОНТЕЙНЕР ЗАДАНИЙ 1-10 -->
+    <div id="tasks-container"></div>
+
+    <!-- ИТОГОВЫЙ ЭКРАН -->
+    <div class="page-view" id="page-9">
+      <div class="result-screen">
+        <h2>Тестирование завершено</h2>
+        <div class="result-score" id="final-score">0 / 9</div>
+        <div class="results-badges" id="results-badges"></div>
+        <button class="btn-primary" onclick="restartQuiz()">Пройти повторно</button>
+      </div>
+    </div>
+
+    <!-- Нижняя навигация -->
+    <div class="nav-footer" id="nav-footer" style="display: none;">
+      <button class="btn-nav btn-prev" id="global-prev" onclick="changeStep(-1)">&larr; Назад</button>
+      <button class="btn-nav btn-next-action" id="global-next" onclick="handleNextOrSkip()">Пропустить &rarr;</button>
+    </div>
+  </div>
+
+  <script>
+    const totalTasks = 9;
+    const totalSteps = 10; // 9 заданий + экран итогов
+    let currentStep = -1;
+    let currentVariantIndex = 0;
+    let taskStates = {};
+    let matchStates = {};
+
+    const variants = [
+      // ==================== ВАРИАНТ 1 ====================
+      [
+        // 1
+        {
+          type: "choice_letter",
+          prompt: "Какой буквой в задачах на кодирование звука обозначается количество каналов записи (моно, стерео, квадро)?",
+          options: ["a", "ν", "c", "I", "t", "N"],
+          correct: "a"
+        },
+        // 2
+        {
+          type: "choice_letter",
+          prompt: "Какой буквой в задачах на кодирование звука обозначается частота дискретизации (измеряется в Гц или кГц)?",
+          options: ["a", "ν", "c", "I", "t", "K"],
+          correct: "ν"
+        },
+        // 3
+        {
+          type: "choice_letter",
+          prompt: "Какой буквой в задачах на кодирование звука обозначается разрешение записи (глубина кодирования звука в битах)?",
+          options: ["I", "c", "i", "a", "ν", "t"],
+          correct: "c"
+        },
+        // 4
+        {
+          type: "choice_letter",
+          prompt: "Какой буквой в задачах на графику обозначается глубина цвета (вес одного пикселя в битах)?",
+          options: ["I", "i", "c", "K", "N", "a"],
+          correct: "i"
+        },
+        // 5: Вписать количество каналов (моно, стерео, квадро)
+        {
+          type: "channels_input",
+          prompt: "Впишите, чему равно количество каналов записи (величина a) для каждого формата звука:",
+          items: [
+            { label: "моно", expected: "1" },
+            { label: "стерео", expected: "2" },
+            { label: "квадро", expected: "4" }
+          ]
+        },
+        // 6: Соответствие ЗВУК (буквы и смысл: I = a · ν · c · t)
+        {
+          type: "match",
+          prompt: "Сопоставьте каждую букву звуковой формулы <code>I = a · ν · c · t</code> с тем, что она обозначает:",
+          letters: ["a", "ν", "c", "t", "I"],
+          items: [
+            "Количество каналов (моно = 1, стерео = 2)",
+            "Частота дискретизации (Гц, кГц)",
+            "Разрешение записи (бит)",
+            "Время / длительность записи (секунды)",
+            "Информационный объём звука"
+          ],
+          solution: {
+            "a": "Количество каналов (моно = 1, стерео = 2)",
+            "ν": "Частота дискретизации (Гц, кГц)",
+            "c": "Разрешение записи (бит)",
+            "t": "Время / длительность записи (секунды)",
+            "I": "Информационный объём звука"
+          }
+        },
+        // 7: Единое сопоставление БУКВА -> ЕДИНИЦА ИЗМЕРЕНИЯ (графика и звук)
+        {
+          type: "match",
+          prompt: "Сопоставьте каждую букву с единицей измерения, в которой она выражается:",
+          letters: ["a", "ν", "c", "i", "t", "K", "I", "N"],
+          items: [
+            "каналы (1, 2, 4 - безразмерная)",
+            "герцы (Гц, кГц)",
+            "биты (разрешение звука, бит)",
+            "биты (глубина цвета, бит)",
+            "секунды (с)",
+            "пиксели (точки)",
+            "байты, Кбайты, Мбайты",
+            "цвета или уровни звука (безразмерная)"
+          ],
+          solution: {
+            "a": "каналы (1, 2, 4 - безразмерная)",
+            "ν": "герцы (Гц, кГц)",
+            "c": "биты (разрешение звука, бит)",
+            "i": "биты (глубина цвета, бит)",
+            "t": "секунды (с)",
+            "K": "пиксели (точки)",
+            "I": "байты, Кбайты, Мбайты",
+            "N": "цвета или уровни звука (безразмерная)"
+          }
+        },
+        // 8: Разбор условия ЗВУК
+        {
+          type: "parse",
+          prompt: "Прочитайте условие задачи и укажите, какой буквой обозначается каждая величина:",
+          quote: "«Производится двухканальная (стерео) запись звука с частотой дискретизации 16 кГц и разрешением 24 бита. Определите длительность записи (в секундах), если её информационный объём равен 750 Кбайт.»",
+          choices: ["a", "ν", "c", "t", "I"],
+          rows: [
+            { phrase: "двухканальная (стерео) &rarr; 2", expected: "a" },
+            { phrase: "частота дискретизации 16 кГц", expected: "ν" },
+            { phrase: "разрешение 24 бита", expected: "c" },
+            { phrase: "информационный объём 750 Кбайт", expected: "I" },
+            { phrase: "длительность записи (в секундах)", expected: "t" }
+          ]
+        },
+        // 9: Разбор условия ГРАФИКА
+        {
+          type: "parse",
+          prompt: "Прочитайте условие задачи и укажите, какой буквой обозначается каждая величина:",
+          quote: "«Растровое изображение с палитрой из 32 цветов имеет ширину 256 пикселей и занимает 20 Кбайт памяти. Определите высоту изображения в пикселях.»",
+          choices: ["N", "X", "Y", "i", "I"],
+          rows: [
+            { phrase: "палитра из 32 цветов", expected: "N" },
+            { phrase: "ширина 256 пикселей", expected: "X" },
+            { phrase: "занимает 20 Кбайт памяти", expected: "I" },
+            { phrase: "высота изображения в пикселях", expected: "Y" }
+          ]
+        }
+      ],
+
+      // ==================== ВАРИАНТ 2 ====================
+      [
+        // 1
+        {
+          type: "choice_letter",
+          prompt: "Какой буквой в задачах на звук обозначается частота дискретизации (например, 32 кГц или 48 кГц)?",
+          options: ["ν", "a", "t", "c", "I", "N"],
+          correct: "ν"
+        },
+        // 2
+        {
+          type: "choice_letter",
+          prompt: "Какой буквой в задачах на звук обозначается формат записи (моно - 1, стерео - 2, квадро - 4)?",
+          options: ["ν", "a", "K", "N", "c", "I"],
+          correct: "a"
+        },
+        // 3
+        {
+          type: "choice_letter",
+          prompt: "Какой буквой в задачах на звук обозначается разрешение записи (в битах)?",
+          options: ["I", "c", "i", "a", "ν", "t"],
+          correct: "c"
+        },
+        // 4
+        {
+          type: "choice_letter",
+          prompt: "Какой буквой в задачах на графику обозначается количество цветов в палитре?",
+          options: ["K", "i", "I", "N", "c", "ν"],
+          correct: "N"
+        },
+        // 5: Вписать количество каналов
+        {
+          type: "channels_input",
+          prompt: "Впишите, чему равно количество каналов записи (величина a) для каждого формата звука:",
+          items: [
+            { label: "моно", expected: "1" },
+            { label: "стерео", expected: "2" },
+            { label: "квадро", expected: "4" }
+          ]
+        },
+        // 6: Соответствие ГРАФИКА (буквы и смысл)
+        {
+          type: "match",
+          prompt: "Сопоставьте каждую букву из формул для изображений с тем, что она обозначает:",
+          letters: ["K", "i", "I", "N"],
+          items: [
+            "Общее количество пикселей (ширина × высота)",
+            "Глубина цвета (вес 1 пикселя в битах)",
+            "Информационный объём всего изображения",
+            "Количество цветов в палитре"
+          ],
+          solution: {
+            "K": "Общее количество пикселей (ширина × высота)",
+            "i": "Глубина цвета (вес 1 пикселя в битах)",
+            "I": "Информационный объём всего изображения",
+            "N": "Количество цветов в палитре"
+          }
+        },
+        // 7: Единое сопоставление БУКВА -> ЕДИНИЦА ИЗМЕРЕНИЯ (графика и звук)
+        {
+          type: "match",
+          prompt: "Сопоставьте каждую букву с её единицей измерения:",
+          letters: ["a", "ν", "c", "i", "t", "K", "I", "N"],
+          items: [
+            "каналы (1, 2, 4 - безразмерная)",
+            "герцы (Гц, кГц = 1000 Гц)",
+            "биты (разрешение звука, бит)",
+            "биты (глубина цвета, бит)",
+            "секунды (с)",
+            "пиксели (точки)",
+            "байты, Кбайты, Мбайты",
+            "цвета или уровни звука (безразмерная)"
+          ],
+          solution: {
+            "a": "каналы (1, 2, 4 - безразмерная)",
+            "ν": "герцы (Гц, кГц = 1000 Гц)",
+            "c": "биты (разрешение звука, бит)",
+            "i": "биты (глубина цвета, бит)",
+            "t": "секунды (с)",
+            "K": "пиксели (точки)",
+            "I": "байты, Кбайты, Мбайты",
+            "N": "цвета или уровни звука (безразмерная)"
+          }
+        },
+        // 8: Разбор условия ЗВУК 2
+        {
+          type: "parse",
+          prompt: "Прочитайте условие задачи и укажите, какой буквой обозначается каждая величина:",
+          quote: "«Производится четырёхканальная (квадро) запись звука с частотой дискретизации 16 кГц. Длительность записи составила 32 секунды. Определите разрешение записи (в битах), если размер полученного аудиофайла равен 4000 Кбайт.»",
+          choices: ["a", "ν", "c", "t", "I"],
+          rows: [
+            { phrase: "четырёхканальная (квадро) &rarr; 4", expected: "a" },
+            { phrase: "частота дискретизации 16 кГц", expected: "ν" },
+            { phrase: "длительность записи 32 секунды", expected: "t" },
+            { phrase: "размер аудиофайла 4000 Кбайт", expected: "I" },
+            { phrase: "разрешение записи (в битах)", expected: "c" }
+          ]
+        },
+        // 9: Разбор условия ГРАФИКА 2
+        {
+          type: "parse",
+          prompt: "Прочитайте условие задачи и укажите, какой буквой обозначается каждая величина:",
+          quote: "«Растровое изображение с палитрой из 16 цветов имеет высоту 128 пикселей и занимает 16 Кбайт памяти. Определите ширину изображения в пикселях.»",
+          choices: ["N", "X", "Y", "i", "I"],
+          rows: [
+            { phrase: "палитра из 16 цветов", expected: "N" },
+            { phrase: "высота 128 пикселей", expected: "Y" },
+            { phrase: "занимает 16 Кбайт памяти", expected: "I" },
+            { phrase: "ширина изображения в пикселях", expected: "X" }
+          ]
+        }
+      ],
+
+      // ==================== ВАРИАНТ 3 ====================
+      [
+        // 1
+        {
+          type: "choice_letter",
+          prompt: "Какой буквой в формуле <code>I = a · ν · c · t</code> обозначается длительность звукозаписи?",
+          options: ["t", "a", "ν", "c", "I", "K"],
+          correct: "t"
+        },
+        // 2
+        {
+          type: "choice_letter",
+          prompt: "Какой буквой в графике обозначается общее количество пикселей (произведение ширины на высоту)?",
+          options: ["N", "K", "i", "I", "a", "ν"],
+          correct: "K"
+        },
+        // 3
+        {
+          type: "choice_letter",
+          prompt: "Какой буквой в формуле <code>I = a · ν · c · t</code> обозначается разрешение звукозаписи?",
+          options: ["c", "i", "a", "ν", "I", "t"],
+          correct: "c"
+        },
+        // 4
+        {
+          type: "choice_letter",
+          prompt: "Какой буквой обозначается информационный объём всего графического или звукового файла?",
+          options: ["i", "I", "c", "K", "N", "a"],
+          correct: "I"
+        },
+        // 5: Вписать количество каналов
+        {
+          type: "channels_input",
+          prompt: "Впишите, чему равно количество каналов записи (величина a) для каждого формата звука:",
+          items: [
+            { label: "моно", expected: "1" },
+            { label: "стерео", expected: "2" },
+            { label: "квадро", expected: "4" }
+          ]
+        },
+        // 6: Соответствие
+        {
+          type: "match",
+          prompt: "Сопоставьте каждую букву с тем, что она обозначает:",
+          letters: ["a", "ν", "c", "i", "I", "N", "K"],
+          items: [
+            "Количество каналов звука",
+            "Частота дискретизации звука",
+            "Разрешение записи звука (в битах)",
+            "Глубина цвета одного пикселя (в битах)",
+            "Общий объём файла (графики или звука)",
+            "Количество цветов в палитре или уровней дискретизации звука",
+            "Общее число пикселей изображения"
+          ],
+          solution: {
+            "a": "Количество каналов звука",
+            "ν": "Частота дискретизации звука",
+            "c": "Разрешение записи звука (в битах)",
+            "i": "Глубина цвета одного пикселя (в битах)",
+            "I": "Общий объём файла (графики или звука)",
+            "N": "Количество цветов в палитре или уровней дискретизации звука",
+            "K": "Общее число пикселей изображения"
+          }
+        },
+        // 7: Единое сопоставление БУКВА -> ЕДИНИЦА ИЗМЕРЕНИЯ (графика и звук)
+        {
+          type: "match",
+          prompt: "Сопоставьте каждую букву с единицей измерения, в которой она выражается:",
+          letters: ["a", "ν", "c", "i", "t", "K", "I", "N"],
+          items: [
+            "каналы (безразмерная величина)",
+            "герцы (Гц, кГц)",
+            "биты (разрешение звука, бит)",
+            "биты (глубина цвета, бит)",
+            "секунды (с)",
+            "пиксели (точки)",
+            "байты, Кбайты, Мбайты",
+            "цвета или уровни звука (безразмерная)"
+          ],
+          solution: {
+            "a": "каналы (безразмерная величина)",
+            "ν": "герцы (Гц, кГц)",
+            "c": "биты (разрешение звука, бит)",
+            "i": "биты (глубина цвета, бит)",
+            "t": "секунды (с)",
+            "K": "пиксели (точки)",
+            "I": "байты, Кбайты, Мбайты",
+            "N": "цвета или уровни звука (безразмерная)"
+          }
+        },
+        // 8: Разбор условия ЗВУК 3
+        {
+          type: "parse",
+          prompt: "Прочитайте условие задачи и укажите, какой буквой обозначается каждая величина:",
+          quote: "«Производится запись звука с частотой дискретизации 32 кГц и разрешением 16 бит. Длительность записи составляет 128 секунд. Определите количество каналов записи, если информационный объём файла равен 32 000 Кбайт.»",
+          choices: ["a", "ν", "c", "t", "I"],
+          rows: [
+            { phrase: "частота дискретизации 32 кГц", expected: "ν" },
+            { phrase: "разрешение 16 бит", expected: "c" },
+            { phrase: "длительность записи 128 секунд", expected: "t" },
+            { phrase: "информационный объём 32 000 Кбайт", expected: "I" },
+            { phrase: "количество каналов записи", expected: "a" }
+          ]
+        },
+        // 9: Разбор условия ГРАФИКА 3
+        {
+          type: "parse",
+          prompt: "Прочитайте условие задачи и укажите, какой буквой обозначается каждая величина:",
+          quote: "«Изображение размером 512 × 512 пикселей занимает 64 Кбайт памяти. Определите максимально возможное количество цветов в палитре изображения.»",
+          choices: ["K", "N", "i", "I"],
+          rows: [
+            { phrase: "размером 512 × 512 пикселей", expected: "K" },
+            { phrase: "занимает 64 Кбайт памяти", expected: "I" },
+            { phrase: "количество цветов в палитре", expected: "N" }
+          ]
+        }
+      ]
+    ];
+
+    function pickNextVariant() {
+      const saved = sessionStorage.getItem('info_letters_variant');
+      if (saved === null) {
+        currentVariantIndex = Math.floor(Math.random() * variants.length);
+      } else {
+        currentVariantIndex = (parseInt(saved, 10) + 1) % variants.length;
+      }
+      sessionStorage.setItem('info_letters_variant', String(currentVariantIndex));
+    }
+
+    function resetTaskStates() {
+      taskStates = {};
+      matchStates = {};
+      for (let i = 1; i <= totalTasks; i++) {
+        taskStates[i] = {
+          attempts: 0,
+          errors: 0,
+          completed: false,
+          skipped: false
+        };
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let shuffledTasks = [];
+
+    function updateCheckButtonReadiness(taskNum) {
+      const task = shuffledTasks[taskNum - 1];
+      const btn = document.getElementById(`btn-check-${taskNum}`);
+      if (!btn || !task) return;
+
+      if (taskStates[taskNum] && taskStates[taskNum].completed) {
+        btn.classList.remove('btn-pulse');
+        return;
+      }
+
+      let isAllFilled = false;
+      if (task.type === 'channels_input') {
+        isAllFilled = task.items.every((_, idx) => {
+          const inp = document.getElementById(`ch-inp-${taskNum}-${idx}`);
+          return inp && inp.value.trim() !== '';
+        });
+      } else if (task.type === 'match') {
+        const st = matchStates[taskNum];
+        isAllFilled = st && task.letters.every(l => !!st.assigned[l]);
+      } else if (task.type === 'parse') {
+        isAllFilled = task.rows.every((_, rIdx) => {
+          const sel = document.getElementById(`parse-sel-${taskNum}-${rIdx}`);
+          return sel && sel.value !== '';
+        });
+      }
+
+      if (isAllFilled) {
+        btn.classList.add('btn-pulse');
+      } else {
+        btn.classList.remove('btn-pulse');
+      }
+    }
+
+    function buildTasks() {
+      const rawTasks = variants[currentVariantIndex];
+      shuffledTasks = rawTasks.map(task => {
+        if (task.type === 'choice_letter' || task.type === 'choice_text') {
+          return { ...task, options: shuffleArray(task.options) };
+        } else if (task.type === 'channels_input') {
+          return { ...task, items: shuffleArray(task.items) };
+        } else if (task.type === 'match') {
+          return {
+            ...task,
+            letters: shuffleArray(task.letters),
+            items: shuffleArray(task.items)
+          };
+        } else if (task.type === 'parse') {
+          return {
+            ...task,
+            choices: shuffleArray(task.choices),
+            rows: shuffleArray(task.rows)
+          };
+        }
+        return { ...task };
+      });
+
+      const container = document.getElementById('tasks-container');
+      let html = '';
+
+      shuffledTasks.forEach((task, idx) => {
+        const taskNum = idx + 1;
+
+        if (task.type === 'choice_letter') {
+          const btns = task.options.map(opt => `
+            <button class="letter-btn" onclick="checkChoice(${taskNum}, this, '${opt}')">${opt}</button>
+          `).join('');
+
+          html += `
+            <div class="page-view" id="page-${idx}">
+              <div class="task-statement">
+                <strong>Задание №${taskNum}:</strong> ${task.prompt}
+              </div>
+              <div class="letter-choices">${btns}</div>
+              <div class="feedback-note" id="fb-${taskNum}"></div>
+            </div>
+          `;
+        } else if (task.type === 'channels_input') {
+          const cardsHtml = task.items.map((item, cIdx) => `
+            <div class="channel-card" id="ch-card-${taskNum}-${cIdx}">
+              <span class="channel-label">${item.label}</span>
+              <input type="text" class="channel-input" id="ch-inp-${taskNum}-${cIdx}" placeholder="?" autocomplete="off" oninput="updateCheckButtonReadiness(${taskNum})">
+            </div>
+          `).join('');
+
+          html += `
+            <div class="page-view" id="page-${idx}">
+              <div class="task-statement">
+                <strong>Задание №${taskNum}:</strong> ${task.prompt}
+              </div>
+              <div class="channels-grid">${cardsHtml}</div>
+              <div>
+                <button class="btn-nav btn-forward" id="btn-check-${taskNum}" onclick="checkChannels(${taskNum})" style="background:#2563eb; color:#ffffff;">Проверить</button>
+              </div>
+              <div class="feedback-note" id="fb-${taskNum}"></div>
+            </div>
+          `;
+        } else if (task.type === 'choice_text') {
+          const btns = task.options.map((opt, optIdx) => `
+            <button class="text-opt-btn" onclick="checkChoiceByIdx(${taskNum}, this, ${optIdx})">${opt}</button>
+          `).join('');
+
+          html += `
+            <div class="page-view" id="page-${idx}">
+              <div class="task-statement">
+                <strong>Задание №${taskNum}:</strong> ${task.prompt}
+              </div>
+              <div class="text-options">${btns}</div>
+              <div class="feedback-note" id="fb-${taskNum}"></div>
+            </div>
+          `;
+        } else if (task.type === 'match') {
+          matchStates[taskNum] = { assigned: {}, selectedChip: null };
+          const rowsHtml = task.letters.map((l, rIdx) => `
+            <div class="match-row-item">
+              <div class="match-letter-badge" style="${l.length > 2 ? 'font-size:14.5px; padding:0 6px;' : ''}">${l}</div>
+              <div class="board-slot" id="slot-${taskNum}-${rIdx}"></div>
+            </div>
+          `).join('');
+
+          html += `
+            <div class="page-view" id="page-${idx}">
+              <div class="task-statement">
+                <strong>Задание №${taskNum}:</strong> ${task.prompt}
+              </div>
+              <div class="chips-container" id="chips-pool-${taskNum}"></div>
+              <div class="match-table-card">${rowsHtml}</div>
+              <div>
+                <button class="btn-nav btn-forward" id="btn-check-${taskNum}" onclick="checkMatch(${taskNum})" style="background:#2563eb; color:#ffffff;">Проверить</button>
+              </div>
+              <div class="feedback-note" id="fb-${taskNum}"></div>
+            </div>
+          `;
+        } else if (task.type === 'parse') {
+          const optTags = ['<option value="">- выберите букву -</option>']
+            .concat(task.choices.map(c => `<option value="${c}">${c}</option>`))
+            .join('');
+
+          const rowsHtml = task.rows.map((r, rIdx) => `
+            <div class="parse-row" id="parse-row-${taskNum}-${rIdx}">
+              <span class="parse-phrase">${r.phrase}</span>
+              <select class="parse-select" id="parse-sel-${taskNum}-${rIdx}" onchange="updateCheckButtonReadiness(${taskNum})">${optTags}</select>
+            </div>
+          `).join('');
+
+          html += `
+            <div class="page-view" id="page-${idx}">
+              <div class="task-statement">
+                <strong>Задание №${taskNum}:</strong> ${task.prompt}
+                <div class="condition-quote">${task.quote}</div>
+              </div>
+              <div class="parse-grid">${rowsHtml}</div>
+              <div>
+                <button class="btn-nav btn-forward" id="btn-check-${taskNum}" onclick="checkParse(${taskNum})" style="background:#2563eb; color:#ffffff;">Проверить</button>
+              </div>
+              <div class="feedback-note" id="fb-${taskNum}"></div>
+            </div>
+          `;
+        }
+      });
+
+      container.innerHTML = html;
+
+      shuffledTasks.forEach((task, idx) => {
+        if (task.type === 'match') {
+          renderMatch(idx + 1);
+        }
+      });
+    }
+
+    function checkChannels(taskNum) {
+      const task = shuffledTasks[taskNum - 1];
+      const fb = document.getElementById(`fb-${taskNum}`);
+      const btn = document.getElementById(`btn-check-${taskNum}`);
+      btn.classList.remove('btn-pulse');
+      fb.style.display = 'block';
+      taskStates[taskNum].attempts++;
+
+      let allOk = true;
+      task.items.forEach((item, cIdx) => {
+        const card = document.getElementById(`ch-card-${taskNum}-${cIdx}`);
+        const inp = document.getElementById(`ch-inp-${taskNum}-${cIdx}`);
+        card.classList.remove('ok-card', 'err-card');
+        inp.classList.remove('ok-inp', 'err-inp');
+
+        if (inp.value.trim() === item.expected) {
+          card.classList.add('ok-card');
+          inp.classList.add('ok-inp');
+        } else {
+          allOk = false;
+          card.classList.add('err-card');
+          inp.classList.add('err-inp');
+        }
+      });
+
+      if (allOk) {
+        task.items.forEach((_, cIdx) => {
+          document.getElementById(`ch-inp-${taskNum}-${cIdx}`).disabled = true;
+        });
+        btn.disabled = true;
+        taskStates[taskNum].completed = true;
+        taskStates[taskNum].skipped = false;
+        fb.className = 'feedback-note correct';
+        fb.innerText = 'Верно';
+      } else {
+        taskStates[taskNum].errors++;
+        fb.className = 'feedback-note wrong';
+        fb.innerText = 'Неверно';
+      }
+
+      updateScoreCounter();
+      updateNextButtonState();
+    }
+
+    function checkChoice(taskNum, btn, chosen) {
+      const task = shuffledTasks[taskNum - 1];
+      const fb = document.getElementById(`fb-${taskNum}`);
+      fb.style.display = 'block';
+      taskStates[taskNum].attempts++;
+
+      if (chosen === task.correct) {
+        btn.parentElement.querySelectorAll('button').forEach(b => {
+          b.classList.remove('wrong');
+          b.disabled = true;
+        });
+        btn.classList.add('correct');
+        taskStates[taskNum].completed = true;
+        taskStates[taskNum].skipped = false;
+        fb.className = 'feedback-note correct';
+        fb.innerText = 'Верно';
+      } else {
+        taskStates[taskNum].errors++;
+        btn.classList.add('wrong');
+        fb.className = 'feedback-note wrong';
+        fb.innerText = 'Неверно';
+      }
+
+      updateScoreCounter();
+      updateNextButtonState();
+    }
+
+    function checkChoiceByIdx(taskNum, btn, optIdx) {
+      const task = shuffledTasks[taskNum - 1];
+      const chosen = task.options[optIdx];
+      checkChoice(taskNum, btn, chosen);
+    }
+
+    /* СООТВЕТСТВИЕ */
+    let activeDragPayload = null;
+
+    function renderMatch(taskNum) {
+      const task = shuffledTasks[taskNum - 1];
+      const st = matchStates[taskNum];
+      const pool = document.getElementById(`chips-pool-${taskNum}`);
+      pool.innerHTML = '';
+
+      task.items.forEach((item) => {
+        if (!Object.values(st.assigned).includes(item)) {
+          const chip = document.createElement('div');
+          chip.className = `data-chip ${st.selectedChip === item ? 'selected' : ''}`;
+          chip.innerText = item;
+          chip.draggable = false;
+          chip.ondragstart = (e) => e.preventDefault();
+
+          // Плавное перетаскивание через указатель (без полупрозрачного системного призрака)
+          chip.onmousedown = (e) => {
+            if (e.button !== 0 || taskStates[taskNum].completed) return;
+            const startX = e.clientX;
+            const startY = e.clientY;
+            let moved = false;
+            const floatEl = document.getElementById('floating-drag-chip');
+
+            const onMouseMove = (moveEv) => {
+              const dx = moveEv.clientX - startX;
+              const dy = moveEv.clientY - startY;
+              if (!moved && Math.hypot(dx, dy) > 5) {
+                moved = true;
+                activeDragPayload = { taskNum, item };
+                floatEl.innerText = item;
+                floatEl.style.display = 'block';
+                floatEl.style.left = moveEv.clientX + 'px';
+                floatEl.style.top = moveEv.clientY + 'px';
+                document.body.style.userSelect = 'none';
+              }
+              if (moved) {
+                floatEl.style.left = moveEv.clientX + 'px';
+                floatEl.style.top = moveEv.clientY + 'px';
+                document.querySelectorAll('.board-slot.drag-hover').forEach(el => el.classList.remove('drag-hover'));
+                const targetUnder = document.elementFromPoint(moveEv.clientX, moveEv.clientY);
+                const slotEl = targetUnder ? targetUnder.closest('.board-slot') : null;
+                if (slotEl && slotEl.id.startsWith(`slot-${taskNum}-`)) {
+                  slotEl.classList.add('drag-hover');
+                }
+              }
+            };
+
+            const onMouseUp = (upEv) => {
+              document.removeEventListener('mousemove', onMouseMove);
+              document.removeEventListener('mouseup', onMouseUp);
+              document.body.style.userSelect = '';
+              floatEl.style.display = 'none';
+              document.querySelectorAll('.board-slot.drag-hover').forEach(el => el.classList.remove('drag-hover'));
+
+              if (moved) {
+                const targetUnder = document.elementFromPoint(upEv.clientX, upEv.clientY);
+                const slotEl = targetUnder ? targetUnder.closest('.board-slot') : null;
+                if (slotEl && slotEl.id.startsWith(`slot-${taskNum}-`)) {
+                  const rIdx = parseInt(slotEl.id.split('-')[2], 10);
+                  const targetLetter = task.letters[rIdx];
+                  if (targetLetter) {
+                    assignMatch(taskNum, targetLetter, item);
+                  }
+                }
+                activeDragPayload = null;
+                chip.dataset.justDragged = '1';
+                setTimeout(() => { delete chip.dataset.justDragged; }, 50);
+              }
+            };
+
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', onMouseUp);
+          };
+
+          chip.onclick = () => {
+            if (chip.dataset.justDragged) return;
+            st.selectedChip = (st.selectedChip === item) ? null : item;
+            renderMatch(taskNum);
+          };
+          pool.appendChild(chip);
+        }
+      });
+
+      task.letters.forEach((letter, rIdx) => {
+        const slot = document.getElementById(`slot-${taskNum}-${rIdx}`);
+        const currentVal = st.assigned[letter];
+        slot.innerHTML = '';
+        slot.className = `board-slot ${currentVal ? 'filled' : ''}`;
+
+        if (currentVal) {
+          slot.innerHTML = `
+            <div class="slot-val-text">${currentVal}</div>
+            <div class="btn-remove-slot" title="Убрать">&times;</div>
+          `;
+          slot.querySelector('.btn-remove-slot').onclick = (e) => {
+            e.stopPropagation();
+            if (taskStates[taskNum].completed) return;
+            delete st.assigned[letter];
+            renderMatch(taskNum);
+          };
+        } else {
+          slot.innerHTML = `<span style="color:#94a3b8; font-size:14px;">+ перетащите или нажмите карточку</span>`;
+        }
+
+        slot.ondragover = (e) => { e.preventDefault(); slot.classList.add('drag-hover'); };
+        slot.ondragleave = () => slot.classList.remove('drag-hover');
+        slot.ondrop = (e) => {
+          e.preventDefault();
+          slot.classList.remove('drag-hover');
+          if (taskStates[taskNum].completed) return;
+          try {
+            const raw = e.dataTransfer.getData('text/plain');
+            const data = raw ? JSON.parse(raw) : activeDragPayload;
+            if (data && data.taskNum === taskNum) {
+              assignMatch(taskNum, letter, data.item);
+            }
+          } catch (err) {
+            if (activeDragPayload && activeDragPayload.taskNum === taskNum) {
+              assignMatch(taskNum, letter, activeDragPayload.item);
+            }
+          }
+          activeDragPayload = null;
+        };
+
+        slot.onclick = () => {
+          if (taskStates[taskNum].completed) return;
+          if (st.selectedChip) {
+            assignMatch(taskNum, letter, st.selectedChip);
+            st.selectedChip = null;
+            renderMatch(taskNum);
+          }
+        };
+      });
+      updateCheckButtonReadiness(taskNum);
+    }
+
+    function assignMatch(taskNum, letter, item) {
+      const st = matchStates[taskNum];
+      for (const k in st.assigned) {
+        if (st.assigned[k] === item) delete st.assigned[k];
+      }
+      st.assigned[letter] = item;
+      renderMatch(taskNum);
+    }
+
+    function checkMatch(taskNum) {
+      const task = shuffledTasks[taskNum - 1];
+      const st = matchStates[taskNum];
+      const fb = document.getElementById(`fb-${taskNum}`);
+      const btn = document.getElementById(`btn-check-${taskNum}`);
+      btn.classList.remove('btn-pulse');
+      fb.style.display = 'block';
+      taskStates[taskNum].attempts++;
+
+      let allOk = true;
+      task.letters.forEach((letter, rIdx) => {
+        const slot = document.getElementById(`slot-${taskNum}-${rIdx}`);
+        slot.classList.remove('error-border', 'success-border');
+        const val = st.assigned[letter];
+        if (val && val === task.solution[letter]) {
+          slot.classList.add('success-border');
+        } else {
+          allOk = false;
+          slot.classList.add('error-border');
+        }
+      });
+
+      if (allOk) {
+        taskStates[taskNum].completed = true;
+        taskStates[taskNum].skipped = false;
+        btn.disabled = true;
+        fb.className = 'feedback-note correct';
+        fb.innerText = 'Верно';
+      } else {
+        taskStates[taskNum].errors++;
+        fb.className = 'feedback-note wrong';
+        fb.innerText = 'Неверно';
+      }
+
+      updateScoreCounter();
+      updateNextButtonState();
+    }
+
+    /* РАЗБОР УСЛОВИЯ */
+    function checkParse(taskNum) {
+      const task = shuffledTasks[taskNum - 1];
+      const fb = document.getElementById(`fb-${taskNum}`);
+      const btn = document.getElementById(`btn-check-${taskNum}`);
+      btn.classList.remove('btn-pulse');
+      fb.style.display = 'block';
+      taskStates[taskNum].attempts++;
+
+      let allOk = true;
+      task.rows.forEach((r, rIdx) => {
+        const rowEl = document.getElementById(`parse-row-${taskNum}-${rIdx}`);
+        const selEl = document.getElementById(`parse-sel-${taskNum}-${rIdx}`);
+        rowEl.classList.remove('ok-row', 'err-row');
+        selEl.classList.remove('ok-sel', 'err-sel');
+
+        if (selEl.value === r.expected) {
+          rowEl.classList.add('ok-row');
+          selEl.classList.add('ok-sel');
+        } else {
+          allOk = false;
+          rowEl.classList.add('err-row');
+          selEl.classList.add('err-sel');
+        }
+      });
+
+      if (allOk) {
+        task.rows.forEach((_, rIdx) => {
+          document.getElementById(`parse-sel-${taskNum}-${rIdx}`).disabled = true;
+        });
+        btn.disabled = true;
+        taskStates[taskNum].completed = true;
+        taskStates[taskNum].skipped = false;
+        fb.className = 'feedback-note correct';
+        fb.innerText = 'Верно';
+      } else {
+        taskStates[taskNum].errors++;
+        fb.className = 'feedback-note wrong';
+        fb.innerText = 'Неверно';
+      }
+
+      updateScoreCounter();
+      updateNextButtonState();
+    }
+
+    /* ПОДСЧЁТ БАЛЛОВ И НАВИГАЦИЯ */
+    function calculateScores() {
+      let fullScore = 0;
+      let partialCount = 0;
+
+      for (let i = 1; i <= totalTasks; i++) {
+        const st = taskStates[i];
+        if (st.completed && st.errors === 0) {
+          fullScore++;
+        } else if (st.completed && st.errors === 1) {
+          partialCount++;
+        }
+      }
+
+      const totalScore = fullScore + partialCount * 0.5;
+      return { fullScore, partialCount, totalScore };
+    }
+
+    function updateScoreCounter() {
+      const { totalScore } = calculateScores();
+      const displayScore = Number.isInteger(totalScore) ? totalScore : totalScore.toFixed(1);
+      document.getElementById('score-badge-text').innerText = `Баллы: ${displayScore} / ${totalTasks}`;
+    }
+
+    function updateNextButtonState() {
+      const nextBtn = document.getElementById('global-next');
+      if (currentStep === totalSteps - 1) {
+        nextBtn.style.display = 'none';
+        return;
+      }
+      nextBtn.style.display = 'block';
+
+      const currentTaskId = currentStep + 1;
+      const isTaskCompleted = taskStates[currentTaskId] && taskStates[currentTaskId].completed;
+
+      if (isTaskCompleted) {
+        nextBtn.className = 'btn-nav btn-next-action btn-forward';
+        nextBtn.innerHTML = (currentStep === totalSteps - 2) ? 'Завершить' : 'Вперёд &rarr;';
+      } else {
+        nextBtn.className = 'btn-nav btn-next-action btn-skip';
+        nextBtn.innerHTML = 'Пропустить &rarr;';
+      }
+    }
+
+    function handleNextOrSkip() {
+      const currentTaskId = currentStep + 1;
+      if (taskStates[currentTaskId] && !taskStates[currentTaskId].completed) {
+        taskStates[currentTaskId].skipped = true;
+      }
+      changeStep(1);
+    }
+
+    function showIntroScreen() {
+      currentStep = -1;
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-intro').classList.add('active');
+      document.getElementById('header-status').style.display = 'none';
+      document.getElementById('nav-footer').style.display = 'none';
+    }
+
+    function startTest() {
+      document.getElementById('header-status').style.display = 'flex';
+      document.getElementById('nav-footer').style.display = 'flex';
+      goToStep(0);
+    }
+
+    function goToStep(step) {
+      currentStep = step;
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      const targetPage = document.getElementById(`page-${step}`);
+      if (targetPage) targetPage.classList.add('active');
+
+      document.getElementById('step-badge-text').innerText = (step === totalSteps - 1) ? 'Итоги' : `Задание ${step + 1} из ${totalTasks}`;
+      document.getElementById('global-prev').disabled = (step === 0);
+
+      updateNextButtonState();
+
+      if (step === totalSteps - 1) {
+        showResults();
+      }
+    }
+
+    function changeStep(delta) {
+      const next = currentStep + delta;
+      if (next >= 0 && next < totalSteps) {
+        goToStep(next);
+      }
+    }
+
+    function showResults() {
+      const { totalScore } = calculateScores();
+      const displayTotal = Number.isInteger(totalScore) ? totalScore : totalScore.toFixed(1);
+      document.getElementById('final-score').innerText = `${displayTotal} / ${totalTasks}`;
+
+      const badgesContainer = document.getElementById('results-badges');
+      badgesContainer.innerHTML = '';
+
+      for (let i = 1; i <= totalTasks; i++) {
+        const st = taskStates[i];
+        const badge = document.createElement('div');
+        let statusClass = 'unanswered';
+
+        if (st.completed && st.errors === 0) {
+          statusClass = 'correct';
+        } else if (st.completed && st.errors === 1) {
+          statusClass = 'partial';
+        } else if (st.completed || st.attempts > 0 || st.errors > 0) {
+          statusClass = 'wrong';
+        }
+
+        badge.className = 'badge-item ' + statusClass;
+        badge.innerText = '№' + i;
+        badge.onclick = () => goToStep(i - 1);
+        badgesContainer.appendChild(badge);
+      }
+    }
+
+    function initQuiz() {
+      pickNextVariant();
+      resetTaskStates();
+      buildTasks();
+      updateScoreCounter();
+      showIntroScreen();
+    }
+
+    function restartQuiz() {
+      initQuiz();
+    }
+
+    initQuiz();
+  </script>
+</body>
+</html>
